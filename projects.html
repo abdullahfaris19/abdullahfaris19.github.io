@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects | Mohammadu Faris Abdulla</title>
+  <meta name="description" content="Technical case studies by Mohammadu Faris Abdulla: PHP and MySQL web apps, C# accounting tools, Java OOP utilities, and Python automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="header" id="header">
+    <a href="index.html" class="brand">
+      <span class="logo">FA</span>
+      <span class="brand-text">
+        <strong>Mohammadu Faris Abdulla</strong>
+        <small>Software Engineer &amp; IT Undergraduate</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="about.html">About &amp; Contact</a>
+    </nav>
+    <a href="about.html#contact" class="btn btn-ghost header-cta">Get in Touch</a>
+  </header>
+
+  <main>
+    <section class="section projects-intro">
+      <div class="container">
+        <span class="eyebrow mono reveal">Engineering Archive</span>
+        <h1 class="big reveal">Projects &amp; technical case studies</h1>
+        <p class="lead reveal">Academic and practical software builds spanning full-stack PHP &amp; MySQL web applications, C# accounting tools, Java OOP utilities, and Python automation scripts.</p>
+        <div class="filters reveal" id="filters">
+          <button class="chip-btn active" data-filter="all">All Projects (6)</button>
+          <button class="chip-btn" data-filter="web">Web &amp; PHP</button>
+          <button class="chip-btn" data-filter="lang">Java · C# · Python</button>
+          <button class="chip-btn" data-filter="data">MySQL &amp; Data</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt tight">
+      <div class="container">
+        <span class="eyebrow mono reveal">Featured Case Study</span>
+        <article class="card feature project-item reveal" data-cat="web data">
+          <div class="img-wrap"><img src="images/portal.jpg" alt="University Course and Assignment Portal" loading="lazy" /></div>
+          <div class="feature-body">
+            <div class="meta mono"><span>SEUSL</span><span>2025</span></div>
+            <h3>University Course &amp; Assignment Portal</h3>
+            <div class="tech mono">HTML5 · CSS3 · JavaScript · PHP · MySQL</div>
+            <p>Designed to replace scattered email submissions with a centralized academic workflow. Built with normalized MySQL tables, modules, and prepared PHP statements with client-side validation.</p>
+            <div class="facts">
+              <div><strong>Architecture</strong><span>3-tier PHP &amp; MySQL with role-based views</span></div>
+              <div><strong>Key Focus</strong><span>SQL query optimization &amp; form security</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="container">
+        <div class="grid-2" id="projectGrid">
+          <article class="card project project-item reveal" data-cat="web data">
+            <div class="img-wrap"><img src="images/inventory.jpg" alt="Inventory and POS Web Application" loading="lazy" /></div>
+            <div class="card-body">
+              <div class="meta mono"><span>HTML · CSS · JS · PHP · MySQL</span><span>2025</span></div>
+              <h3>Inventory &amp; POS Web Application</h3>
+              <p>Retail stock management and billing system supporting real-time product search, low-stock threshold flags, and daily sales SQL summaries.</p>
+            </div>
+            <div class="card-foot mono"><span>Full-Stack Web</span><span>CRUD · Auth · Reports</span></div>
+          </article>
+
+          <article class="card project project-item reveal" data-cat="lang data">
+            <div class="img-wrap"><img src="images/ledger.jpg" alt="Cloud Ledger Reconciliation Tool" loading="lazy" /></div>
+            <div class="card-body">
+              <div class="meta mono"><span>C# · SQL · Cloud Accounting</span><span>2025</span></div>
+              <h3>Cloud Ledger Reconciliation Tool</h3>
+              <p>Desktop utility combining C# data validation with cloud accounting rules to flag duplicate entries and reconcile monthly ledger statements.</p>
+            </div>
+            <div class="card-foot mono"><span>FinTech &amp; Systems</span><span>C# · Validation · Audit</span></div>
+          </article>
+
+          <article class="card project project-item reveal" data-cat="lang">
+            <div class="card-body">
+              <div class="meta mono"><span>Java · Object-Oriented Design</span><span>2024</span></div>
+              <h3>Student Grade &amp; GPA Management System</h3>
+              <p>Java application modeling semester credits, module weightings, and automated GPA calculation using clean inheritance and encapsulation patterns.</p>
+            </div>
+            <div class="card-foot mono"><span>Academic OOP</span><span>Java · Collections</span></div>
+          </article>
+
+          <article class="card project project-item reveal" data-cat="lang data">
+            <div class="card-body">
+              <div class="meta mono"><span>Python · CSV Automation</span><span>2024</span></div>
+              <h3>Python Data Cleaning &amp; Report CLI</h3>
+              <p>Command-line utility that parses raw tabular exports, normalizes date and currency formats, and outputs clean summary reports.</p>
+            </div>
+            <div class="card-foot mono"><span>Scripting &amp; Data</span><span>Python · CLI</span></div>
+          </article>
+
+          <article class="card project project-item reveal" data-cat="data">
+            <div class="card-body">
+              <div class="meta mono"><span>MySQL · Relational Modeling</span><span>2024</span></div>
+              <h3>Relational Library &amp; Borrowing Schema</h3>
+              <p>3NF database design for tracking book editions, member loans, overdue fines, and multi-join analytical queries in MySQL.</p>
+            </div>
+            <div class="card-foot mono"><span>Database Design</span><span>MySQL · 3NF · Joins</span></div>
+          </article>
+
+          <article class="card project project-item reveal" data-cat="web">
+            <div class="card-body">
+              <div class="meta mono"><span>HTML5 · CSS3 · JavaScript</span><span>2024</span></div>
+              <h3>Responsive Departmental Event Microsite</h3>
+              <p>Accessible multi-section web portal for university IT workshops with interactive schedule filtering and mobile-first grid layouts.</p>
+            </div>
+            <div class="card-foot mono"><span>Frontend Web</span><span>Responsive · DOM</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Mohammadu Faris Abdulla</strong>
+        <p>Pannawa, Kobeigane, Kurunegala, Sri Lanka · South Eastern University of Sri Lanka</p>
+      </div>
+      <div class="mono foot-contact">
+        <a href="mailto:abdullahfaris4838@gmail.com">abdullahfaris4838@gmail.com</a>
+        <a href="tel:+94761114838">076 111 4838</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
