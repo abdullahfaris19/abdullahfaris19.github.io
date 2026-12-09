@@ -56,16 +56,17 @@ chips.forEach(btn => btn.addEventListener("click", () => {
   });
 }));
 
-// Contact form (only exists on about.html): sends the message to Netlify Forms
+// Contact form (only exists on about.html): sends the message to your inbox via FormSubmit
 const form = document.getElementById("contactForm");
 if (form) {
   const status = document.getElementById("formStatus");
   const submitBtn = form.querySelector("button[type=submit]");
+  const ENDPOINT = "https://formsubmit.co/ajax/abdullahfaris4838@gmail.com";
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     let ok = true;
-    form.querySelectorAll("input[required], textarea[required]").forEach(f => {
+    form.querySelectorAll("input, textarea").forEach(f => {
       const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
       f.classList.toggle("invalid", bad);
       if (bad) ok = false;
@@ -74,11 +75,15 @@ if (form) {
 
     submitBtn.disabled = true;
     status.textContent = "Sending…";
+    const data = Object.fromEntries(new FormData(form));
+    data._subject = "Portfolio enquiry from " + data.name;
+    data._replyto = data.email;
+    data._captcha = "false";
     try {
-      const res = await fetch("/about.html", {
+      const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(form)).toString()
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
       });
       if (res.ok) {
         status.textContent = "Thank you! Your message has been sent.";
