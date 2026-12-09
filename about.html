@@ -121,8 +121,10 @@
           </ul>
         </div>
 
-        <form class="card form reveal" id="contactForm" novalidate>
-          <div class="row">
+        <form class="card form reveal" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contact" />
+          <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
+            <div class="row">
             <label>Full name
               <input type="text" name="name" placeholder="Your name or company" required />
             </label>
