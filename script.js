@@ -56,25 +56,39 @@ chips.forEach(btn => btn.addEventListener("click", () => {
   });
 }));
 
-// Contact form (only exists on about.html): opens the visitor's email app with the message filled in
+// Contact form (only exists on about.html): sends the message to Netlify Forms
 const form = document.getElementById("contactForm");
 if (form) {
   const status = document.getElementById("formStatus");
-  form.addEventListener("submit", (e) => {
+  const submitBtn = form.querySelector("button[type=submit]");
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
     let ok = true;
-    form.querySelectorAll("input, textarea").forEach(f => {
+    form.querySelectorAll("input[required], textarea[required]").forEach(f => {
       const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
       f.classList.toggle("invalid", bad);
       if (bad) ok = false;
     });
     if (!ok) { status.textContent = "Please fill in all fields correctly."; return; }
 
-    const subject = encodeURIComponent("Portfolio enquiry from " + data.get("name"));
-    const body = encodeURIComponent(data.get("message") + "\n\n— " + data.get("name") + " (" + data.get("email") + ")");
-    status.textContent = "Opening your email app…";
-    window.location.href = `mailto:abdullahfaris4838@gmail.com?subject=${subject}&body=${body}`;
-    form.reset();
+    submitBtn.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (res.ok) {
+        status.textContent = "Thank you! Your message has been sent.";
+        form.reset();
+      } else {
+        status.textContent = "Something went wrong. Please email me directly.";
+      }
+    } catch (err) {
+      status.textContent = "Network error. Please email me directly.";
+    }
+    submitBtn.disabled = false;
   });
 }
