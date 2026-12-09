@@ -75,7 +75,7 @@ if (form) {
     submitBtn.disabled = true;
     status.textContent = "Sending…";
     try {
-      const res = await fetch("/", {
+      const res = await fetch("/about.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(new FormData(form)).toString()
